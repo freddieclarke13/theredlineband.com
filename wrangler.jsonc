@@ -1,5 +1,11 @@
 {
   "name": "theredlineband-com",
   "compatibility_date": "2026-12-16",
+  "workers_dev": true,
+  "preview_urls": true,
+  "routes": [
+    { "pattern": "theredlineband.com", "custom_domain": true },
+    { "pattern": "www.theredlineband.com", "custom_domain": true }
+  ],
   "assets": { "directory": "./dist" }
 }
