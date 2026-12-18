@@ -1,5 +1,6 @@
 ---
 import Photos from '../Photos.astro'
+import Gigs from '../Gigs.astro'
 import '../style.css'
 import '@fontsource/oswald/latin-600.css'
 import {siInstagram,siTiktok,siYoutube} from 'simple-icons'
@@ -12,27 +13,27 @@ const socials=[[siInstagram,"https://www.instagram.com/the.redline.music/"],[siT
 <meta charset="utf-8"/>
 <meta name="viewport" content="width=device-width, initial-scale=1"/>
 <title>The Redline | Indianapolis, IN</title>
-<meta name="description" content="Indie pop, rock and country from Indianapolis, Indiana. Watch The Redline on YouTube and follow the band on Instagram and TikTok."/>
+<meta name="description" content="The Redline is an indie rock band from Indianapolis. Listen to Me Without You, find upcoming gigs, and contact the band for bookings."/>
 <link rel="icon" href="/r.svg"/>
 </head>
 <body>
 <header class="flex items-center justify-between">
 <img width="54" height="54" src="/r.svg" alt="The Redline monogram"/>
-<span>Indianapolis, IN</span>
 <nav aria-label="Social media" class="flex">
 {socials.map(([icon,url])=><a href={url} aria-label={icon.title} class="grid place-items-center size-11 hover:opacity-65"><svg viewBox="0 0 24 24" width="22" fill="currentColor"><path d={icon.path}/></svg></a>)}
 </nav>
 </header>
 <main class="flex flex-col items-center text-center">
 <h1><img src="/logo.svg" alt="The Redline"/></h1>
-<p>Indie Pop <b>✦</b> Rock <b>✦</b> Country</p>
+<p><b>✦</b> Indianapolis Indie Rock <b>✦</b></p>
 <Photos/>
 <div class="flex w-[90vw] flex-wrap justify-center gap-4">
 <a class="watch inline-flex items-center justify-center gap-3 rounded-full transition-transform hover:-translate-y-1" href="https://distrokid.com/hyperfollow/theredline4/me-without-you">
 <svg width="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M5 2v20l17-10z"/></svg>Listen to “Me Without You”</a>
-<a class="watch inline-flex items-center gap-3 rounded-full transition-transform hover:-translate-y-1" href={youtube}>
-<svg width="24" viewBox="0 0 24 24" fill="currentColor"><path d={siYoutube.path}/></svg>Watch on YouTube</a>
+<a class="watch inline-flex items-center gap-3 rounded-full transition-transform hover:-translate-y-1" href="mailto:redlinebandindy@gmail.com">
+<svg width="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m3 6 9 7 9-7"/></svg>Contact for Booking</a>
 </div>
+<Gigs instagram={socials[0][1]} />
 </main>
 <svg class="waves" viewBox="0 0 1440 180" preserveAspectRatio="none" aria-hidden="true" fill="none" stroke="currentColor">
   {Array.from({length:32}, (_,i) => {
@@ -49,12 +50,11 @@ const socials=[[siInstagram,"https://www.instagram.com/the.redline.music/"],[siT
 body{--wave-height:clamp(96px,12vw,190px);background:#f8eedf;color:#992246;position:relative;min-height:100svh;overflow-x:clip;font:600 16px Oswald,sans-serif;text-transform:uppercase;letter-spacing:.14em;display:flex;flex-direction:column}
 body:after{content:"";position:absolute;inset:0;pointer-events:none;opacity:.16;background:url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' width='180' height='180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='a'%3E%3CfeTurbulence baseFrequency='.7' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23a)'/%3E%3C/svg%3E")}
 header{margin:0 5%;padding:16px 0;border-bottom:2px solid}
-header span{position:absolute;left:50%;transform:translateX(-50%);white-space:nowrap}
 main{margin:auto;padding:4vh 0 calc(var(--wave-height) + 20px);z-index:1}
 h1{width:min(72vw,111vh,1100px)}
 p{font-size:clamp(16px,1.6vw,25px);margin:3vh 0}
 b{margin:0 .6em}
 .watch{background:#992246;color:#fff6e7;padding:15px 30px;letter-spacing:.08em}
 .waves{position:absolute;bottom:0;width:100%;height:var(--wave-height);pointer-events:none}
-@media(max-width:700px){header span{position:static;transform:none;font-size:12px;letter-spacing:.08em}header img{width:38px}nav a{width:36px}h1{width:94vw}body{overflow:hidden auto}}
+@media(max-width:700px){header img{width:38px}nav a{width:36px}h1{width:94vw}body{overflow:hidden auto}}
 </style>

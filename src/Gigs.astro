@@ -1,0 +1,37 @@
+---
+interface Props { instagram: string }
+const { instagram } = Astro.props
+// List upcoming shows in date order. Use YYYY-MM-DD for each local date.
+const gigs: { date: string; time: string; venue: string; city: string; tickets?: string }[] = [
+  { date: '2026-12-30', time: '7 PM', venue: '317 BBQ', city: 'Broad Ripple, Indianapolis' }
+]
+const format = new Intl.DateTimeFormat('en-US', {
+  weekday: 'short', month: 'short', day: 'numeric', year: 'numeric', timeZone: 'UTC'
+})
+---
+<section id="gigs" aria-labelledby="gigs-heading">
+  <h2 id="gigs-heading">Upcoming Gigs</h2>
+  {gigs.length ? (
+    <ul>
+      {gigs.map(({ date, time, venue, city, tickets }) => (
+        <li>
+          <span><time datetime={date}>{format.format(new Date(date))}</time> · {time}</span>
+          <span>{venue} · {city}</span>
+          {tickets && <a href={tickets} aria-label={`Tickets for ${venue} on ${date}`}>Tickets</a>}
+        </li>
+      ))}
+    </ul>
+  ) : (
+    <p>No dates announced yet. <a href={instagram}>Follow us on Instagram</a> for show updates.</p>
+  )}
+</section>
+<style>
+  section{width:min(90vw,900px);margin:clamp(32px,5vh,60px) auto 12px}
+  h2{display:flex;align-items:center;gap:1rem;font-size:clamp(24px,3vw,36px)}
+  h2::before,h2::after{content:"";flex:1;border-top:2px solid}
+  p,li{margin-top:1rem;letter-spacing:.04em;line-height:1.7}
+  p{text-transform:none;text-wrap:balance}
+  li{display:flex;flex-wrap:wrap;justify-content:space-between;gap:.5rem;padding-bottom:1rem;border-bottom:1px solid}
+  a{text-decoration:underline;text-underline-offset:.2em}
+  @media(max-width:700px){li{flex-direction:column}}
+</style>
