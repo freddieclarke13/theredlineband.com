@@ -21,8 +21,8 @@ export function GET({ props }: { props: { show: typeof shows[number] } }) {
     `DTSTAMP:${timestamp(new Date())}`,
     `DTSTART:${timestamp(new Date(start))}`,
     `SUMMARY:The Redline at ${escapeText(venue)}`,
-    `LOCATION:${escapeText(venue + ', ' + city)}`,
-    'URL:https://theredlineband.com/#gigs',
+    `LOCATION:${escapeText([venue, props.show.address.streetAddress, city].join(', '))}`,
+    `URL:https://theredlineband.com/gigs/${id}/`,
     'END:VEVENT', 'END:VCALENDAR', ''
   ]
   return new Response(lines.join('\r\n'), { headers: { 'Content-Type': 'text/calendar; charset=utf-8' } })

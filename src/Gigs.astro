@@ -1,29 +1,28 @@
 ---
 interface Props { instagram: string }
 const { instagram } = Astro.props
-import { shows } from './shows'
-const dateFormat = new Intl.DateTimeFormat('en-US', {
-  weekday: 'short', month: 'short', day: 'numeric', year: 'numeric', timeZone: 'America/Indiana/Indianapolis'
-})
-const timeFormat = new Intl.DateTimeFormat('en-US', {
-  hour: 'numeric', minute: '2-digit', timeZone: 'America/Indiana/Indianapolis'
-})
+import { shows, showInfo } from './shows'
+import Share from './Share.astro'
 ---
 <section id="gigs" aria-labelledby="gigs-heading">
   <h2 id="gigs-heading">Upcoming Gigs</h2>
   <ul>
-    {shows.map(({ id, start, venue, city, tickets }) => (
+    {shows.map(show => {
+      const { id, start, venue, city, tickets } = show
+      const info = showInfo(show)
+      return (
       <li data-date={start.slice(0, 10)}>
-        <time datetime={start}>{dateFormat.format(new Date(start))} · {timeFormat.format(new Date(start))}</time>
+        <time datetime={start}><a href={info.path}>{info.when}</a></time>
         <div>
-          <a href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(venue + ', ' + city)}`}
+          <a href={info.map}
              aria-label={`Find ${venue} in ${city} on Google Maps`}>{venue} ↗</a>
           <small>{city}</small>
         </div>
         <a class="calendar" href={`/gigs/${id}.ics`} download aria-label={`Add The Redline at ${venue} to calendar`}>Add to Calendar</a>
+        <Share {...info} />
         {tickets && <a href={tickets}>Tickets</a>}
       </li>
-    ))}
+    )})}
   </ul>
   <p hidden={shows.length > 0}>No dates announced yet. <a href={instagram}>Follow us on Instagram</a> for show updates.</p>
 </section>

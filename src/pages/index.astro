@@ -6,12 +6,22 @@ import '@fontsource/oswald/latin-600.css'
 import {siInstagram,siTiktok,siYoutube} from 'simple-icons'
 const youtube="https://www.youtube.com/@TheRedlineBandIndy"
 const socials=[[siInstagram,"https://www.instagram.com/the.redline.music/"],[siTiktok,"https://www.tiktok.com/@theredlineband"],[siYoutube,youtube]] as const
+const group = {
+  '@context': 'https://schema.org', '@type': 'MusicGroup', '@id': Astro.site + '#band',
+  name: 'The Redline', url: Astro.site, image: new URL('/share.jpg', Astro.site),
+  genre: 'Indie rock', foundingDate: '2025', foundingLocation: { '@type':'Place', name:'Broad Ripple, Indianapolis, Indiana' },
+  sameAs: socials.map(([,url]) => url),
+  member: ['Ryan Harrison','Freddie Clarke','Jacob Odle','Jamie Mitchell'].map(name => ({ '@type':'Person', name }))
+}
 ---
 <!doctype html>
 <html lang="en">
 <head>
 <meta charset="utf-8"/>
 <meta name="viewport" content="width=device-width, initial-scale=1"/>
+<link rel="canonical" href={Astro.site}/>
+{import.meta.env.PUBLIC_GOOGLE_SITE_VERIFICATION && <meta name="google-site-verification" content={import.meta.env.PUBLIC_GOOGLE_SITE_VERIFICATION}/>}
+<script type="application/ld+json" set:html={JSON.stringify(group)} />
 <title>The Redline</title>
 <meta name="description" content="The Redline is an indie rock band from Indianapolis. Listen to Me Without You, find upcoming gigs, and contact the band for bookings."/>
 <meta property="og:type" content="website"/>
@@ -28,6 +38,9 @@ const socials=[[siInstagram,"https://www.instagram.com/the.redline.music/"],[siT
 <body>
 <header class="flex items-center justify-between">
 <img width="54" height="54" src="/r.svg" alt="The Redline monogram"/>
+<nav class="sections" aria-label="Main">
+  <a href="#music">Music</a><a href="#gigs">Gigs</a><a href="#about">About</a><a href="#booking">Booking</a>
+</nav>
 <nav aria-label="Social media" class="flex">
 {socials.map(([icon,url])=><a href={url} aria-label={icon.title} class="grid place-items-center size-11 hover:opacity-65"><svg viewBox="0 0 24 24" width="22" fill="currentColor"><path d={icon.path}/></svg></a>)}
 </nav>
@@ -36,30 +49,37 @@ const socials=[[siInstagram,"https://www.instagram.com/the.redline.music/"],[siT
 <h1><img src="/logo.svg" alt="The Redline"/></h1>
 <p><b>✦</b> Indianapolis Indie Rock <b>✦</b></p>
 <Photos/>
+<section id="music" aria-labelledby="release">
+<h2 id="release">Latest Release</h2>
 <iframe
   title="Listen to Me Without You by The Redline on Spotify"
   data-testid="embed-iframe"
-  class="mb-6 w-[90vw] max-w-[900px] rounded-xl border-0"
+  class="my-5 w-full max-w-[900px] rounded-xl border-0"
   src="https://open.spotify.com/embed/track/7K6zPjZWxW4rNLjFH5ucNi?utm_source=generator&si=937ce3b8ed35435c"
   width="100%"
-  height="352"
+  height="152"
   allowfullscreen
   allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"
   loading="lazy"
 ></iframe>
-<div class="flex w-[90vw] flex-wrap justify-center gap-4">
+
 <a class="watch inline-flex items-center justify-center gap-3 rounded-full transition-transform hover:-translate-y-1" href="https://distrokid.com/hyperfollow/theredline4/me-without-you">
-<svg width="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M5 2v20l17-10z"/></svg>Listen to “Me Without You”</a>
-<a class="watch inline-flex items-center gap-3 rounded-full transition-transform hover:-translate-y-1" href="mailto:redlinebandindy@gmail.com">
-<svg width="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m3 6 9 7 9-7"/></svg>Contact for Booking</a>
-</div>
+<svg width="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M5 2v20l17-10z"/></svg>All Streaming Platforms</a>
+</section>
 <Gigs instagram={socials[0][1]} />
 <section id="about" aria-labelledby="about-heading">
   <h2 id="about-heading">About The Redline</h2>
   <p>The Redline formed in 2025 in the Broad Ripple neighborhood of Indianapolis, Indiana. They make guitar-driven indie rock with a punchy rhythm section, the bite of alternative rock, and infectious choruses.</p>
   <p>The four-piece features Ryan Harrison on vocals, Freddie Clarke on guitar, Jacob Odle on bass, and Jamie Mitchell on drums.</p>
 </section>
+<section id="booking" aria-labelledby="booking-title">
+  <h2 id="booking-title">Booking</h2>
+  <p>Include your event date, venue and city in your email.</p>
+  <a class="watch inline-flex items-center gap-3 rounded-full transition-transform hover:-translate-y-1" href="mailto:redlinebandindy@gmail.com">
+<svg width="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m3 6 9 7 9-7"/></svg>Contact for Booking</a>
+</section>
 </main>
+<footer>© {new Date().getFullYear()} The Redline</footer>
 <div class="waves" aria-hidden="true">
 <svg viewBox="0 0 1440 180" preserveAspectRatio="none" fill="none" stroke="currentColor">
   {Array.from({length:32}, (_,i) => {
@@ -77,7 +97,13 @@ const socials=[[siInstagram,"https://www.instagram.com/the.redline.music/"],[siT
 body{--wave-height:clamp(96px,12vw,190px);background:#f8eedf;color:#992246;position:relative;min-height:100svh;overflow-x:clip;font:600 16px Oswald,sans-serif;text-transform:uppercase;letter-spacing:.14em;display:flex;flex-direction:column}
 body:after{content:"";position:absolute;inset:0;pointer-events:none;opacity:.16;background:url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' width='180' height='180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='a'%3E%3CfeTurbulence baseFrequency='.7' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23a)'/%3E%3C/svg%3E")}
 header{margin:0 5%;padding:16px 0;border-bottom:2px solid}
-main{margin:auto;padding:4vh 0 calc(var(--wave-height) + 20px);z-index:1}
+.sections{display:flex;gap:clamp(16px,3vw,48px)}
+.sections a{display:grid;align-items:center;min-height:44px}
+.sections a:hover{text-decoration:underline;text-underline-offset:5px}
+main{margin:auto;padding:4vh 0;z-index:1}
+#music{margin-top:0}
+#booking p{font:normal 16px/1.6 system-ui,sans-serif;letter-spacing:normal;text-transform:none;margin:1rem auto}
+footer{text-align:center;font-size:13px;padding:12px 0 calc(var(--wave-height) + 16px)}
 h1{width:min(72vw,111vh,1100px)}
 main>p{font-size:clamp(16px,1.6vw,25px);margin:3vh 0}
 #about p{max-width:65ch;margin:1rem auto 0;font:normal clamp(16px,1.4vw,18px)/1.65 system-ui,sans-serif;text-transform:none;letter-spacing:normal;text-wrap:pretty}
@@ -93,5 +119,5 @@ b{margin:0 .6em}
   from{transform:translate3d(0,0,0)}
   to{transform:translate3d(-16%,0,0)}
 }
-@media(max-width:700px){header img{width:38px}nav a{width:36px}h1{width:94vw}body{overflow:hidden auto}}
+@media(max-width:700px){header img{width:38px}header{flex-wrap:wrap;padding:6px 0 0}.sections{order:3;width:100%;justify-content:space-between;gap:0;font-size:14px;letter-spacing:.08em}h1{width:94vw}body{overflow:hidden auto}}
 </style>

@@ -1,0 +1,42 @@
+---
+interface Props { path: string; title: string; when: string }
+const { path, title, when } = Astro.props
+---
+<div class="share">
+  <button hidden data-url={new URL(path, Astro.site).href} data-title={title} data-when={when} aria-label={`Share ${title}`}>
+    <svg width="17" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+      <path d="M12 16V2m-5 5 5-5 5 5M5 10H3v12h18V10h-2"/>
+    </svg>Share
+  </button>
+  <span role="status"></span>
+</div>
+<script>
+  for (const button of document.querySelectorAll<HTMLButtonElement>('.share button')) {
+    button.hidden = false
+    const status = button.parentElement!.querySelector('span')!
+    const { url, title, when } = button.dataset
+    button.addEventListener('click', async () => {
+      if (navigator.share) {
+        try {
+          await navigator.share({ title, text: title + ' · ' + when, url })
+          return
+        } catch (error) {
+          if (error instanceof DOMException && error.name === 'AbortError') return
+        }
+      }
+      try {
+        await navigator.clipboard.writeText(url!)
+        status.textContent = 'Link copied'
+        setTimeout(() => status.textContent = '', 3000)
+      } catch {
+        window.prompt('Copy this show link', url)
+      }
+    })
+  }
+</script>
+<style>
+.share{position:relative}
+button:not([hidden]){display:inline-flex;align-items:center;gap:.4rem;min-height:44px;cursor:pointer;text-transform:uppercase;font:inherit}
+button:hover{text-decoration:underline}
+span{position:absolute;top:90%;right:0;white-space:nowrap;font-size:12px;background:#f8eedf}
+</style>

@@ -1,5 +1,6 @@
 @import "tailwindcss";
-:is(#gigs,#about){width:min(90vw,900px);margin:clamp(32px,5vh,60px) auto 12px}
-:is(#gigs,#about) h2{display:flex;align-items:center;gap:1rem;font-size:clamp(24px,3vw,36px)}
-:is(#gigs,#about) h2::before,:is(#gigs,#about) h2::after{content:"";flex:1;border-top:2px solid}
+:is(#gigs,#about,#music,#booking){width:min(90vw,900px);margin:clamp(32px,5vh,60px) auto 12px}
+:is(#gigs,#about,#music,#booking) h2{display:flex;align-items:center;gap:1rem;font-size:clamp(24px,3vw,36px)}
+:is(#gigs,#about,#music,#booking) h2::before,:is(#gigs,#about,#music,#booking) h2::after{content:"";flex:1;border-top:2px solid}
+main>section[id]{scroll-margin-top:24px}
 main:has(section) h1{width:min(65vw,580px)}
