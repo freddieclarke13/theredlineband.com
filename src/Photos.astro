@@ -1,0 +1,22 @@
+---
+import { Image } from 'astro:assets'
+import type { ImageMetadata } from 'astro'
+const files = import.meta.glob<ImageMetadata>('./photos/*.{jpeg,jpg,png,webp}', { eager:true, import:'default' })
+const portraits = [
+  ['guitar','Guitarist playing a black electric guitar under teal light'],
+  ['vocals','Singer at the microphone with a seafoam green guitar'],
+  ['drums','Drummer singing behind the kit'],
+  ['bass','Bassist playing a gold bass under blue light']
+].map(([role,alt]) => ({
+  role, alt, src:Object.entries(files).find(([path]) => path.startsWith('./photos/'+role+'.'))?.[1]
+}))
+---
+{portraits.every(photo=>photo.src) && <section aria-label="The Redline performing live">
+  {portraits.map(({role,src,alt})=>src && <Image class={role} src={src} alt={alt} widths={[360,640,960]} sizes="(max-width:700px) 44vw, 22vw" format="webp" quality={85} loading="eager"/>)}
+</section>}
+<style>
+section{display:grid;grid-template-columns:repeat(4,1fr);width:min(90vw,1150px);gap:clamp(6px,1vw,15px);margin:2vh auto 4vh}
+img{width:100%;aspect-ratio:4/5;object-fit:cover;object-position:center 18%;border:3px solid currentColor}
+.drums{object-position:25% center}
+@media(max-width:700px){section{grid-template-columns:repeat(2,1fr)}}
+</style>

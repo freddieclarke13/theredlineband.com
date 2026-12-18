@@ -1,0 +1,66 @@
+---
+import Photos from '../Photos.astro'
+import '../style.css'
+import '@fontsource/oswald/latin-600.css'
+import {siInstagram,siTiktok,siYoutube} from 'simple-icons'
+const youtube="https://www.youtube.com/@TheRedlineBandIndy"
+const socials=[[siInstagram,"https://www.instagram.com/the.redline.music/"],[siTiktok,"https://www.tiktok.com/@theredlineband"],[siYoutube,youtube]] as const
+const buildings=[33,27,47,54,62,37,80,105,55,71,129,85,40,58,32,66,114,90,172,78,58,120,66,45,72,39,51,29]
+---
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>The Redline | Indianapolis, IN</title>
+<meta name="description" content="Indie pop, rock and country from Indianapolis, Indiana. Watch The Redline on YouTube and follow the band on Instagram and TikTok."/>
+<link rel="icon" href="/r.svg"/>
+</head>
+<body>
+<header class="flex items-center justify-between">
+<img width="54" height="54" src="/r.svg" alt="The Redline monogram"/>
+<span>Indianapolis, IN</span>
+<nav aria-label="Social media" class="flex">
+{socials.map(([icon,url])=><a href={url} aria-label={icon.title} class="grid place-items-center size-11 hover:opacity-65"><svg viewBox="0 0 24 24" width="22" fill="currentColor"><path d={icon.path}/></svg></a>)}
+</nav>
+</header>
+<main class="flex flex-col items-center text-center">
+<h1><img src="/logo.svg" alt="The Redline"/></h1>
+<p>Indie Pop <b>✦</b> Rock <b>✦</b> Country</p>
+<Photos/>
+<a class="watch inline-flex items-center gap-3 rounded-full transition-transform hover:-translate-y-1" href={youtube}>
+<svg width="24" viewBox="0 0 24 24" fill="currentColor"><path d={siYoutube.path}/></svg>Watch on YouTube</a>
+</main>
+<svg class="land" viewBox="0 0 1440 280" aria-hidden="true">
+<circle cx="720" cy="237" r="165" fill="#ed925c"/>
+{Array.from({length:18},(_,i)=><path d={'M550 '+(91+i*9)+'h340'} stroke="#f8eedf" stroke-width={i*.25}/>)}
+<g fill="#bd5146">
+{buildings.map((h,i)=><g transform={'translate('+(440+20*i)+' '+(253-h)+')'}>
+<path d={'M0 0h23v'+h+'H0Z'}/>
+{i===18 && <path d="M0 0v-7h4v-21h2v13h11v-13h2v21h4v7"/>}
+{Array.from({length:Math.floor(h/10)},(_,j)=><path d={'M4 '+(6+j*9)+'h15'} stroke="#f5b17a" stroke-width="3" stroke-dasharray="3 3"/>)}
+</g>)}
+</g>
+<path fill="#942042" d="M0 64Q170 80 400 191T725 229Q1080 205 1220 109T1440 35V280H0Z"/>
+<path fill="#681934" d="M0 138Q200 93 522 245Q883 302 1165 198Q1320 136 1440 155V280H0Z"/>
+<g stroke="#681934" fill="none">
+{[0,1,2,3].map(i=><g transform={'translate('+(140+i*106)+' '+(16+i*47)+') scale('+(1-i*.18)+')'}>
+<path d="M0 0v165M-33 13h66M-26 26h52" stroke-width="6"/>
+<path d="M-29 13q-90 28 -190 -62M27 13q-90 28 -190 -62" stroke-width="2"/>
+</g>)}
+<path d="M1040 68q10 -3 16 4q5 -10 15 -11m21 -21q11 -2 15 4q4 -7 13 -9m-19 55q7 -2 11 3q3 -6 10 -8" stroke-width="3"/>
+</g></svg>
+</body></html>
+<style>
+body{background:#f8eedf;color:#992246;position:relative;min-height:100svh;overflow-x:clip;font:600 16px Oswald,sans-serif;text-transform:uppercase;letter-spacing:.14em;display:flex;flex-direction:column}
+body:after{content:"";position:absolute;inset:0;pointer-events:none;opacity:.16;background:url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' width='180' height='180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='a'%3E%3CfeTurbulence baseFrequency='.7' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23a)'/%3E%3C/svg%3E")}
+header{margin:0 5%;padding:16px 0;border-bottom:2px solid}
+header span{position:absolute;left:50%;transform:translateX(-50%);white-space:nowrap}
+main{margin:auto;padding:4vh 0 max(24vh,190px);z-index:1}
+h1{width:min(72vw,111vh,1100px)}
+p{font-size:clamp(16px,1.6vw,25px);margin:3vh 0}
+b{margin:0 .6em}
+.watch{background:#992246;color:#fff6e7;padding:15px 30px;letter-spacing:.08em}
+.land{width:100%;position:absolute;bottom:0;height:min(28vh,20vw);min-height:190px}
+@media(max-width:700px){header span{position:static;transform:none;font-size:12px;letter-spacing:.08em}header img{width:38px}nav a{width:36px}h1{width:94vw}.land{width:1050px;left:50%;transform:translateX(-50%)}body{overflow:hidden auto}main{padding-bottom:215px}}
+</style>
