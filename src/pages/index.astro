@@ -60,7 +60,8 @@ const socials=[[siInstagram,"https://www.instagram.com/the.redline.music/"],[siT
   <p>The four-piece features Ryan Harrison on vocals, Freddie Clarke on guitar, Jacob Odle on bass, and Jamie Mitchell on drums.</p>
 </section>
 </main>
-<svg class="waves" viewBox="0 0 1440 180" preserveAspectRatio="none" aria-hidden="true" fill="none" stroke="currentColor">
+<div class="waves" aria-hidden="true">
+<svg viewBox="0 0 1440 180" preserveAspectRatio="none" fill="none" stroke="currentColor">
   {Array.from({length:32}, (_,i) => {
     const t = i / 31
     return <path
@@ -70,6 +71,7 @@ const socials=[[siInstagram,"https://www.instagram.com/the.redline.music/"],[siT
     />
   })}
 </svg>
+</div>
 </body></html>
 <style>
 body{--wave-height:clamp(96px,12vw,190px);background:#f8eedf;color:#992246;position:relative;min-height:100svh;overflow-x:clip;font:600 16px Oswald,sans-serif;text-transform:uppercase;letter-spacing:.14em;display:flex;flex-direction:column}
@@ -82,6 +84,14 @@ main>p{font-size:clamp(16px,1.6vw,25px);margin:3vh 0}
 @media(max-width:600px){#about p{text-align:left}}
 b{margin:0 .6em}
 .watch{background:#992246;color:#fff6e7;padding:15px 30px;letter-spacing:.08em}
-.waves{position:absolute;bottom:0;width:100%;height:var(--wave-height);pointer-events:none}
+.waves{position:absolute;bottom:0;width:100%;height:var(--wave-height);pointer-events:none;overflow:hidden;contain:paint}
+.waves svg{display:block;width:100%;height:100%}
+@media (prefers-reduced-motion: no-preference){
+  .waves svg{width:120%;max-width:none;animation:wave-drift 6s ease-in-out -3s infinite alternate}
+}
+@keyframes wave-drift{
+  from{transform:translate3d(0,0,0)}
+  to{transform:translate3d(-16%,0,0)}
+}
 @media(max-width:700px){header img{width:38px}nav a{width:36px}h1{width:94vw}body{overflow:hidden auto}}
 </style>
