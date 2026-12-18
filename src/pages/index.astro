@@ -54,6 +54,11 @@ const socials=[[siInstagram,"https://www.instagram.com/the.redline.music/"],[siT
 <svg width="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m3 6 9 7 9-7"/></svg>Contact for Booking</a>
 </div>
 <Gigs instagram={socials[0][1]} />
+<section id="about" aria-labelledby="about-heading">
+  <h2 id="about-heading">About The Redline</h2>
+  <p>The Redline formed in 2025 in the Broad Ripple neighborhood of Indianapolis, Indiana. They make guitar-driven indie rock with a punchy rhythm section, the bite of alternative rock, and infectious choruses.</p>
+  <p>The four-piece features Ryan Harrison on vocals, Freddie Clarke on guitar, Jacob Odle on bass, and Jamie Mitchell on drums.</p>
+</section>
 </main>
 <svg class="waves" viewBox="0 0 1440 180" preserveAspectRatio="none" aria-hidden="true" fill="none" stroke="currentColor">
   {Array.from({length:32}, (_,i) => {
@@ -72,7 +77,9 @@ body:after{content:"";position:absolute;inset:0;pointer-events:none;opacity:.16;
 header{margin:0 5%;padding:16px 0;border-bottom:2px solid}
 main{margin:auto;padding:4vh 0 calc(var(--wave-height) + 20px);z-index:1}
 h1{width:min(72vw,111vh,1100px)}
-p{font-size:clamp(16px,1.6vw,25px);margin:3vh 0}
+main>p{font-size:clamp(16px,1.6vw,25px);margin:3vh 0}
+#about p{max-width:65ch;margin:1rem auto 0;font:normal clamp(16px,1.4vw,18px)/1.65 system-ui,sans-serif;text-transform:none;letter-spacing:normal;text-wrap:pretty}
+@media(max-width:600px){#about p{text-align:left}}
 b{margin:0 .6em}
 .watch{background:#992246;color:#fff6e7;padding:15px 30px;letter-spacing:.08em}
 .waves{position:absolute;bottom:0;width:100%;height:var(--wave-height);pointer-events:none}
