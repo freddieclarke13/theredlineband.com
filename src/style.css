@@ -1,2 +1,2 @@
 @import "tailwindcss";
-main:has(section) h1{width:min(65vw,580px)} main:has(section){padding-bottom:max(24vh,210px)}
+main:has(section) h1{width:min(65vw,580px)}
