@@ -34,7 +34,11 @@ import Share from './Share.astro'
     for (const row of list.querySelectorAll('li')) {
       row.hidden = row.dataset.date! < today
     }
-    list.hidden = !list.querySelector('li:not([hidden])')
+    const next = list.querySelector<HTMLAnchorElement>('li:not([hidden]) time a')
+    for (const banner of document.querySelectorAll<HTMLAnchorElement>('.next-gig')) {
+      banner.hidden = banner.href !== next?.href
+    }
+    list.hidden = !next
     document.querySelector('#gigs p')!.toggleAttribute('hidden', !list.hidden)
   }
   refreshShows()

@@ -1,6 +1,6 @@
 // Include the local UTC offset in start. Keep each id stable for calendar updates.
 type Show = { id: string; start: string; venue: string; city: string; address: { streetAddress: string; addressLocality: string; addressRegion: string; postalCode: string }; tickets?: string }
-export const shows: Show[] = [
+const schedule: Show[] = [
   {
     id: '317-bbq-2026-12-30',
     start: '2026-12-30T19:00:00-05:00',
@@ -9,6 +9,8 @@ export const shows: Show[] = [
     city: 'Broad Ripple, Indianapolis, IN'
   }
 ]
+
+export const shows = schedule.sort((a, b) => Date.parse(a.start) - Date.parse(b.start))
 
 export function showInfo(show: Show) {
   const date = new Date(show.start)

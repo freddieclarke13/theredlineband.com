@@ -1,14 +1,24 @@
 ---
 import Photos from '../Photos.astro'
+import { shows, showInfo } from '../shows'
 import Gigs from '../Gigs.astro'
 import '../style.css'
 import '@fontsource/oswald/latin-600.css'
 import {siInstagram,siTiktok,siYoutube} from 'simple-icons'
 const youtube="https://www.youtube.com/@TheRedlineBandIndy"
 const socials=[[siInstagram,"https://www.instagram.com/the.redline.music/"],[siTiktok,"https://www.tiktok.com/@theredlineband"],[siYoutube,youtube]] as const
+const title = 'The Redline — Indianapolis Indie Rock Band'
+const description = 'Listen to “Me Without You” by Indianapolis indie rock band The Redline, find upcoming shows, and contact the band for bookings.'
+const recording = {
+  '@context': 'https://schema.org',
+  '@type': 'MusicRecording', name: 'Me Without You',
+  byArtist: { '@id': Astro.site + '#band' },
+  url: 'https://open.spotify.com/track/7K6zPjZWxW4rNLjFH5ucNi'
+}
 const group = {
   '@context': 'https://schema.org', '@type': 'MusicGroup', '@id': Astro.site + '#band',
   name: 'The Redline', url: Astro.site, image: new URL('/share.jpg', Astro.site),
+  description,
   genre: 'Indie rock', foundingDate: '2025', foundingLocation: { '@type':'Place', name:'Broad Ripple, Indianapolis, Indiana' },
   sameAs: socials.map(([,url]) => url),
   member: ['Ryan Harrison','Freddie Clarke','Jacob Odle','Jamie Mitchell'].map(name => ({ '@type':'Person', name }))
@@ -21,12 +31,12 @@ const group = {
 <meta name="viewport" content="width=device-width, initial-scale=1"/>
 <link rel="canonical" href={Astro.site}/>
 {import.meta.env.PUBLIC_GOOGLE_SITE_VERIFICATION && <meta name="google-site-verification" content={import.meta.env.PUBLIC_GOOGLE_SITE_VERIFICATION}/>}
-<script type="application/ld+json" set:html={JSON.stringify(group)} />
-<title>The Redline</title>
-<meta name="description" content="The Redline is an indie rock band from Indianapolis. Listen to Me Without You, find upcoming gigs, and contact the band for bookings."/>
+<script type="application/ld+json" set:html={JSON.stringify([group, recording])} />
+<title>{title}</title>
+<meta name="description" content={description}/>
 <meta property="og:type" content="website"/>
-<meta property="og:title" content="The Redline"/>
-<meta property="og:description" content="Listen to Me Without You, see upcoming gigs and book The Redline."/>
+<meta property="og:title" content={title}/>
+<meta property="og:description" content={description}/>
 <meta property="og:url" content="https://theredlineband.com/"/>
 <meta property="og:image" content="https://theredlineband.com/share.jpg"/>
 <meta property="og:image:width" content="1200"/>
@@ -36,6 +46,16 @@ const group = {
 <link rel="icon" href="/r.svg"/>
 </head>
 <body>
+{shows.map(show => {
+  const info = showInfo(show)
+  return (
+    <a hidden class="next-gig" href={info.path}>
+      <span>Next gig</span>
+      <time datetime={show.start}>{info.when}</time>
+      <span>{show.venue} <span aria-hidden="true">→</span></span>
+    </a>
+  )
+})}
 <header class="flex items-center justify-between">
 <img width="54" height="54" src="/r.svg" alt="The Redline monogram"/>
 <nav class="sections" aria-label="Main">
@@ -51,6 +71,7 @@ const group = {
 <Photos/>
 <section id="music" aria-labelledby="release">
 <h2 id="release">Latest Release</h2>
+<p class="mt-4 text-xl">Me Without You</p>
 <iframe
   title="Listen to Me Without You by The Redline on Spotify"
   data-testid="embed-iframe"
@@ -96,6 +117,10 @@ const group = {
 <style>
 body{--wave-height:clamp(96px,12vw,190px);background:#f8eedf;color:#992246;position:relative;min-height:100svh;overflow-x:clip;font:600 16px Oswald,sans-serif;text-transform:uppercase;letter-spacing:.14em;display:flex;flex-direction:column}
 body:after{content:"";position:absolute;inset:0;pointer-events:none;opacity:.16;background:url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' width='180' height='180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='a'%3E%3CfeTurbulence baseFrequency='.7' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23a)'/%3E%3C/svg%3E")}
+.next-gig:not([hidden]){display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:4px 20px;background:#992246;color:#f8eedf;padding:12px 5%;font-size:15px;letter-spacing:.08em;text-align:center}
+.next-gig>span:first-child{border:1px solid;border-radius:99px;padding:1px 9px;font-size:12px}
+.next-gig:hover>span:last-child,.next-gig:focus-visible>span:last-child{text-decoration:underline;text-underline-offset:4px}
+@media(max-width:540px){.next-gig:not([hidden]){font-size:14px;column-gap:10px}.next-gig>span:last-child{width:100%}}
 header{margin:0 5%;padding:16px 0;border-bottom:2px solid}
 .sections{display:flex;gap:clamp(16px,3vw,48px)}
 .sections a{display:grid;align-items:center;min-height:44px}
